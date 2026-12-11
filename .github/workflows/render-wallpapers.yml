@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/render-wallpapers.yml"
       - "render_wallpapers.py"
+      - "wallpapers.json"
   workflow_dispatch:
 
 permissions:
