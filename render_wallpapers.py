@@ -74,70 +74,81 @@ def make_wallpaper(item, destination):
         raise RuntimeError("Poster image could not be downloaded.")
 
     backdrop = get_image(item.get("background"))
-    if backdrop is None:
-        backdrop = poster
+    if backdrop is not None:
+        # Use only a real cinematic backdrop as background, never enlarge the poster.
+        background = ImageOps.fit(backdrop, (WIDTH, HEIGHT), method=Image.Resampling.LANCZOS)
+        background = background.filter(ImageFilter.GaussianBlur(10))
+        background = Image.blend(background, Image.new("RGB", (WIDTH, HEIGHT), (5, 8, 14)), 0.48)
+    else:
+        # No backdrop available: use a clean dark gradient rather than a blurred full-screen poster.
+        background = Image.new("RGB", (WIDTH, HEIGHT), (12, 17, 27))
+        grad = Image.new("L", (1, HEIGHT))
+        grad.putdata([int(20 + 26 * y / HEIGHT) for y in range(HEIGHT)])
+        background = Image.composite(Image.new("RGB", (WIDTH, HEIGHT), (34, 40, 54)), background,
+                                     grad.resize((WIDTH, HEIGHT)))
 
-    # Cinematic 16:9 backdrop, softened and darkened for readable text.
-    canvas = ImageOps.fit(backdrop, (WIDTH, HEIGHT), method=Image.Resampling.LANCZOS)
-    canvas = canvas.filter(ImageFilter.GaussianBlur(22))
-    canvas = Image.blend(canvas, Image.new("RGB", (WIDTH, HEIGHT), (5, 8, 14)), 0.62)
+    canvas = background.convert("RGBA")
 
-    # Darken the text side further without creating a solid synopsis box.
+    # Subtle dark fade behind the text, without a solid panel.
     shade = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     shade_draw = ImageDraw.Draw(shade)
-    for x in range(0, 1380):
-        alpha = int(150 * (1 - x / 1380))
+    for x in range(0, 1350):
+        alpha = int(125 * (1 - x / 1350))
         shade_draw.line((x, 0, x, HEIGHT), fill=(0, 0, 0, alpha))
-    canvas = Image.alpha_composite(canvas.convert("RGBA"), shade)
+    canvas = Image.alpha_composite(canvas, shade)
+
+    # Place the original poster as a separate, sharp layer on the right.
+    poster_box = (1370, 75, 1840, 1005)
+    poster_copy = poster.copy()
+    poster_copy.thumbnail((poster_box[2] - poster_box[0], poster_box[3] - poster_box[1]),
+                          Image.Resampling.LANCZOS)
+    px = poster_box[0] + (poster_box[2] - poster_copy.width) // 2
+    py = poster_box[1] + (poster_box[3] - poster_copy.height) // 2
+    poster_layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    shadow = Image.new("RGBA", (poster_copy.width + 40, poster_copy.height + 40), (0, 0, 0, 0))
+    shadow_draw = ImageDraw.Draw(shadow)
+    shadow_draw.rounded_rectangle((12, 12, poster_copy.width + 28, poster_copy.height + 28),
+                                  radius=10, fill=(0, 0, 0, 190))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(14))
+    poster_layer.alpha_composite(shadow, (px - 20, py - 20))
+    poster_layer.paste(poster_copy.convert("RGBA"), (px, py))
+    canvas = Image.alpha_composite(canvas, poster_layer)
 
     draw = ImageDraw.Draw(canvas)
-    title_font = load_font(66, True)
-    body_font = load_font(30)
-    rating_font = load_font(31, True)
-    label_font = load_font(22, True)
-
-    left_x, text_width = 112, 1050
+    title_font = load_font(64, True)
+    body_font = load_font(29)
+    rating_font = load_font(30, True)
+    left_x, text_width = 105, 1120
     title = item.get("name") or item.get("title") or "Untitled"
-    title_lines = wrap_text(draw, title, title_font, text_width)
-    y = 175
-    for line in title_lines[:2]:
-        draw.text((left_x, y), line, font=title_font, fill=(255, 255, 255, 255), stroke_width=1, stroke_fill=(0, 0, 0, 100))
-        y += 82
+    y = 165
+    for line in wrap_text(draw, title, title_font, text_width)[:2]:
+        draw.text((left_x, y), line, font=title_font, fill=(255, 255, 255, 255),
+                  stroke_width=1, stroke_fill=(0, 0, 0, 110))
+        y += 78
     y += 24
 
     rating = item.get("imdbRating")
     if rating and str(rating).lower() not in ("0", "0.0", "n/a", "none"):
-        draw.text((left_x, y), f"★  IMDb  {rating}/10", font=rating_font, fill=(255, 205, 75, 255))
-        y += 70
+        draw.text((left_x, y), f"★  IMDb  {rating}/10", font=rating_font,
+                  fill=(255, 205, 75, 255))
+        y += 68
 
     synopsis = item.get("description") or item.get("overview") or "Synopsis not available."
-    synopsis = re.sub(r"\s+", " ", str(synopsis)).strip()
-    # Keep a generous synopsis while ensuring it fits the 16:9 layout.
+    synopsis = re.sub(r"\\s+", " ", str(synopsis)).strip()
     lines = wrap_text(draw, synopsis, body_font, text_width)
-    line_height = 44
-    max_lines = max(5, min(13, (HEIGHT - y - 130) // line_height))
+    line_height = 43
+    max_lines = max(5, min(14, (HEIGHT - y - 100) // line_height))
     if len(lines) > max_lines:
         lines = lines[:max_lines]
         if lines:
             lines[-1] = lines[-1].rstrip(" .") + "…"
     for line in lines:
-        draw.text((left_x, y), line, font=body_font, fill=(242, 244, 248, 255), stroke_width=1, stroke_fill=(0, 0, 0, 90))
+        draw.text((left_x, y), line, font=body_font, fill=(245, 246, 249, 255),
+                  stroke_width=1, stroke_fill=(0, 0, 0, 100))
         y += line_height
 
-    # Original vertical poster on the right, fully visible and undistorted.
-    poster_box = (1320, 100, 1810, 980)
-    poster.thumbnail((poster_box[2] - poster_box[0], poster_box[3] - poster_box[1]), Image.Resampling.LANCZOS)
-    px = poster_box[0] + (poster_box[2] - poster.width) // 2
-    py = poster_box[1] + (poster_box[3] - poster.height) // 2
-    shadow = Image.new("RGBA", (poster.width + 36, poster.height + 36), (0, 0, 0, 0))
-    shadow_draw = ImageDraw.Draw(shadow)
-    shadow_draw.rounded_rectangle((12, 12, poster.width + 24, poster.height + 24), radius=12, fill=(0, 0, 0, 190))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(16))
-    canvas.alpha_composite(shadow, (px - 18, py - 18))
-    canvas.paste(poster, (px, py))
-
     destination.parent.mkdir(parents=True, exist_ok=True)
-    canvas.convert("RGB").save(destination, "JPEG", quality=91, optimize=True)
+    canvas.convert("RGB").save(destination, "JPEG", quality=94, optimize=True)
 
 def discover(kind, label):
     output = []
