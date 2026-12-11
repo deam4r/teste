@@ -34,3 +34,5 @@ jobs:
           git add generated wallpapers.json
           git diff --cached --quiet || git commit -m "Generate JPG wallpapers with text"
           git push
+
+# Rebuild with the cinematic title and synopsis layout.
