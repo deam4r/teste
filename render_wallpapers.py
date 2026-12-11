@@ -54,7 +54,7 @@ for i, item in enumerate(items, 1):
     lines, line = [], ""
     for word in words:
         test = (line + " " + word).strip()
-        if draw.textbbox((0,0), test, font=body_font)[2] <= 1050:
+        if draw.textbbox((0,0), test, font=body_font)[2] <= 590:
             line = test
         else:
             if line: lines.append(line)
@@ -62,7 +62,7 @@ for i, item in enumerate(items, 1):
     if line: lines.append(line)
     for n, line in enumerate(lines[:4]):
         draw.text((60, 112 + n*29), line, font=body_font, fill=(185, 185, 192), stroke_width=0, stroke_fill=(0,0,0,150))
-    out = f"generated/wallpaper-v4-{i}.jpg"
+    out = f"generated/wallpaper-v5-{i}.jpg"
     im.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
     item["url_img"] = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/master/{out}"
 
