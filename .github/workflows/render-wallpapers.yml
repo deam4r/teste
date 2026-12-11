@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: "30 5 * * *"
 
+concurrency:
+  group: monet-wallpaper-feed
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
