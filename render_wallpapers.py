@@ -1,10 +1,10 @@
-import json, os, re, textwrap, requests
+import json, os, re, requests
 from datetime import date
 from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont
 
 FEED_PATH = "wallpapers.json"
-API = "https://api.streamx.qzz.io"
+CINEMETA = "https://v3-cinemeta.strem.io"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "Monet-Wallpaper-Feed/1.0"})
 
@@ -12,7 +12,7 @@ with open(FEED_PATH, encoding="utf-8") as f:
     old_items = json.load(f)
 
 def get_json(url):
-    response = SESSION.get(url, timeout=35)
+    response = SESSION.get(url, timeout=(5, 15))
     response.raise_for_status()
     return response.json()
 
@@ -22,37 +22,23 @@ def date_key(value):
         return (0, 0, 0)
     return tuple(int(x or 0) for x in match.groups())
 
-def image_url(value):
-    if isinstance(value, dict):
-        return value.get("large") or value.get("original") or value.get("medium") or value.get("url")
-    return value if isinstance(value, str) and value.startswith("http") else None
-
-def discover(kind, label, minimum_year):
-    candidates = {}
-    # StreamX exposes keyless Cinemeta catalogues; gather several popularity pages,
-    # then sort by release date so recent titles rise to the top.
-    for skip in (0, 20, 40, 60, 80, 100):
-        payload = get_json(f"{API}/catalog/{kind}/top?skip={skip}")
-        metas = payload.get("metas", []) if isinstance(payload, dict) else []
-        if not metas:
-            break
-        for item in metas:
-            item_id = item.get("id")
+def discover(kind, label):
+    payload = get_json(f"{CINEMETA}/catalog/{kind}/top.json")
+    metas = payload.get("metas", []) if isinstance(payload, dict) else []
+    ranked = sorted(
+        metas,
+        key=lambda x: date_key(x.get("releaseInfo") or x.get("year")),
+        reverse=True
+    )
+    # Prefer the last two years; widen to four years only if needed.
+    for year_floor in (date.today().year - 2, date.today().year - 4):
+        output = []
+        for item in ranked:
+            released = date_key(item.get("releaseInfo") or item.get("year"))
             title = item.get("name") or item.get("title")
-            released = item.get("releaseInfo") or item.get("year") or ""
-            if item_id and title and date_key(released)[0] >= minimum_year:
-                candidates[item_id] = item
-    ranked = sorted(candidates.values(), key=lambda x: date_key(x.get("releaseInfo") or x.get("year")), reverse=True)
-    output = []
-    for item in ranked[:35]:
-        try:
-            detail_payload = get_json(f"{API}/meta/{kind}/{item['id']}")
-            detail = detail_payload.get("meta", detail_payload) if isinstance(detail_payload, dict) else {}
-            images = detail.get("images") or {}
-            backdrop = image_url(images.get("backdrop")) or image_url(detail.get("background")) or image_url(item.get("background"))
-            synopsis = detail.get("description") or detail.get("overview") or item.get("description") or ""
-            title = detail.get("name") or item.get("name") or item.get("title")
-            if not backdrop or not synopsis or not title:
+            synopsis = item.get("description") or ""
+            backdrop = item.get("background")
+            if released[0] < year_floor or not title or not synopsis or not backdrop:
                 continue
             output.append({
                 "location": label,
@@ -61,23 +47,16 @@ def discover(kind, label, minimum_year):
                 "source_img": backdrop
             })
             if len(output) == 10:
-                break
-        except Exception as exc:
-            print(f"Skipping {item.get('name')}: {exc}")
-    if len(output) < 10:
-        raise RuntimeError(f"Only found {len(output)} usable {label} titles; keeping the previous feed unchanged.")
-    return output
+                return output
+    raise RuntimeError(f"Cinemeta did not return 10 recent {label} titles with a backdrop and synopsis.")
 
-# Refresh from a public, keyless metadata source. If either catalogue is unavailable
-# or incomplete, preserve the last working feed instead of publishing a broken one.
+# Cinemeta is a public Stremio metadata catalogue and does not require an API key.
+# If the public catalogue is unavailable/incomplete, preserve the previous feed.
 try:
-    year_floor = date.today().year - 2
-    fresh_items = discover("movie", "Cinema", year_floor)
-    fresh_items += discover("series", "Séries", year_floor)
-    items = fresh_items
-    print(f"Discovered {len(items)} recent titles without an API key.")
+    items = discover("movie", "Cinema") + discover("series", "Séries")
+    print(f"Discovered {len(items)} recent titles from Cinemeta without an API key.")
 except Exception as exc:
-    print(f"Catalog refresh failed; retaining previous feed: {exc}")
+    print(f"Catalogue refresh failed; retaining previous feed: {exc}")
     items = old_items
 
 os.makedirs("generated", exist_ok=True)
@@ -85,7 +64,7 @@ font_regular_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 font_bold_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 display_font_path = "/tmp/Michroma-Regular.ttf"
 try:
-    font_data = requests.get("https://raw.githubusercontent.com/google/fonts/main/ofl/michroma/Michroma-Regular.ttf", timeout=30)
+    font_data = requests.get("https://raw.githubusercontent.com/google/fonts/main/ofl/michroma/Michroma-Regular.ttf", timeout=20)
     font_data.raise_for_status()
     with open(display_font_path, "wb") as font_file:
         font_file.write(font_data.content)
@@ -95,9 +74,8 @@ except Exception:
 body_font = ImageFont.truetype(font_regular_path, 19)
 
 for i, item in enumerate(items, 1):
-    # Always render from the original backdrop, never from the previously rendered JPG.
     source = item.get("source_img") or item.get("url_img")
-    response = requests.get(source, timeout=45)
+    response = requests.get(source, timeout=30)
     response.raise_for_status()
     im = Image.open(BytesIO(response.content)).convert("RGB")
     im = im.resize((1280, 720), Image.Resampling.LANCZOS)
@@ -122,8 +100,7 @@ for i, item in enumerate(items, 1):
         draw.text((x, y), char, font=title_font, fill=title_color, stroke_width=1, stroke_fill=(0, 0, 0, 160))
         x += draw.textlength(char, font=title_font) + 3.0
 
-    synopsis = item.get("author", "")
-    words = synopsis.split()
+    words = item.get("author", "").split()
     lines, line = [], ""
     for word in words:
         test = (line + " " + word).strip()
@@ -140,7 +117,7 @@ for i, item in enumerate(items, 1):
     if lines:
         text_width = max(draw.textbbox((0, 0), row, font=body_font)[2] for row in lines)
         panel = (48, 100, min(660, 48 + text_width + 24), 100 + len(lines)*29 + 20)
-        # Softer, more transparent grey panel than v6 (previous alpha 205).
+        # More transparent grey panel: alpha 112 instead of the previous 205.
         draw.rounded_rectangle(panel, radius=9, fill=(62, 64, 70, 112))
         for n, row in enumerate(lines):
             draw.text((60, 112 + n*29), row, font=body_font, fill=(235, 235, 238))
