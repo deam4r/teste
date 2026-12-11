@@ -3,18 +3,18 @@
     "location": "Cinema",
     "title": "Dune: Part Two",
     "author": "Paul Atreides une-se aos Fremen numa jornada de vingança e destino.",
-    "url_img": "https://image.tmdb.org/t/p/w1280/o869RihWTdTyBcEZBjz0izvEsVf.jpg"
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-1.jpg"
   },
   {
     "location": "Cinema",
     "title": "Oppenheimer",
     "author": "A história do físico J. Robert Oppenheimer e do desenvolvimento da bomba atómica.",
-    "url_img": "https://image.tmdb.org/t/p/w1280/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg"
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-2.jpg"
   },
   {
     "location": "Séries",
     "title": "Stranger Things",
     "author": "Um grupo de amigos enfrenta acontecimentos sobrenaturais numa pequena cidade.",
-    "url_img": "https://image.tmdb.org/t/p/w1280/56v2KjBlU4XaOv9rVYEQypROD7P.jpg"
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-3.jpg"
   }
 ]
