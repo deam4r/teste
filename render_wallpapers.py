@@ -53,7 +53,7 @@ for i, item in enumerate(items, 1):
     if line: lines.append(line)
     for n, line in enumerate(lines[:5]):
         draw.text((60, 112 + n*31), line, font=body_font, fill=(205, 205, 210), stroke_width=1, stroke_fill=(0,0,0,170))
-    out = f"generated/wallpaper-{i}.jpg"
+    out = f"generated/wallpaper-v2-{i}.jpg"
     im.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
     item["url_img"] = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/master/{out}"
 
