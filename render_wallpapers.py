@@ -50,3 +50,5 @@ for i, item in enumerate(items, 1):
 
 with open("wallpapers.json", "w", encoding="utf-8") as f:
     json.dump(items, f, ensure_ascii=False, indent=2)
+
+# Updated layout: compact title and longer, smaller synopsis.
