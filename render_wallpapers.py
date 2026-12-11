@@ -17,7 +17,7 @@ def get_json(url):
     return response.json()
 
 def date_key(value):
-    match = re.search(r"(20\\d{2})(?:[-/](\\d{1,2}))?(?:[-/](\\d{1,2}))?", str(value or ""))
+    match = re.search(r"(20\d{2})(?:[-/](\d{1,2}))?(?:[-/](\d{1,2}))?", str(value or ""))
     if not match:
         return (0, 0, 0)
     return tuple(int(x or 0) for x in match.groups())
