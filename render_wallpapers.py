@@ -1,0 +1,49 @@
+import json, os, textwrap, requests
+from io import BytesIO
+from PIL import Image, ImageDraw, ImageFont
+
+with open("wallpapers.json", encoding="utf-8") as f:
+    items = json.load(f)
+
+os.makedirs("generated", exist_ok=True)
+font_regular_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+font_bold_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+title_font = ImageFont.truetype(font_bold_path, 48)
+body_font = ImageFont.truetype(font_regular_path, 23)
+
+for i, item in enumerate(items, 1):
+    response = requests.get(item["url_img"], timeout=45)
+    response.raise_for_status()
+    im = Image.open(BytesIO(response.content)).convert("RGB")
+    im = im.resize((1280, 720), Image.Resampling.LANCZOS)
+    # Dark translucent gradient at the top for legibility.
+    overlay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    pix = overlay.load()
+    for y in range(0, 300):
+        alpha = int(185 * (1 - y / 300))
+        for x in range(1280):
+            pix[x, y] = (0, 0, 0, alpha)
+    im = Image.alpha_composite(im.convert("RGBA"), overlay)
+    draw = ImageDraw.Draw(im)
+    title = item.get("title", "")
+    synopsis = item.get("author", "")
+    draw.text((58, 52), title, font=title_font, fill="white", stroke_width=2, stroke_fill=(0,0,0,150))
+    # Wrap synopsis to a maximum of two lines.
+    words = synopsis.split()
+    lines, line = [], ""
+    for word in words:
+        test = (line + " " + word).strip()
+        if draw.textbbox((0,0), test, font=body_font)[2] <= 1050:
+            line = test
+        else:
+            if line: lines.append(line)
+            line = word
+    if line: lines.append(line)
+    for n, line in enumerate(lines[:2]):
+        draw.text((60, 120 + n*34), line, font=body_font, fill="white", stroke_width=1, stroke_fill=(0,0,0,160))
+    out = f"generated/wallpaper-{i}.jpg"
+    im.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
+    item["url_img"] = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/master/{out}"
+
+with open("wallpapers.json", "w", encoding="utf-8") as f:
+    json.dump(items, f, ensure_ascii=False, indent=2)
