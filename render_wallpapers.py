@@ -6,7 +6,7 @@ from io import BytesIO
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageFilter, ImageEnhance
+from PIL import Image
 
 FEED_PATH = Path("wallpapers.json")
 OUTPUT_DIR = Path("generated")
@@ -36,24 +36,11 @@ def make_fullscreen_poster(url, destination):
     response = SESSION.get(url, timeout=(8, 35))
     response.raise_for_status()
     poster = Image.open(BytesIO(response.content)).convert("RGB")
-
-    # Use a blurred, darkened enlargement of the same poster to fill the 16:9 screen.
-    scale = max(WIDTH / poster.width, HEIGHT / poster.height)
-    bg = poster.resize((round(poster.width * scale), round(poster.height * scale)), Image.Resampling.LANCZOS)
-    left = (bg.width - WIDTH) // 2
-    top = (bg.height - HEIGHT) // 2
-    bg = bg.crop((left, top, left + WIDTH, top + HEIGHT))
-    bg = bg.filter(ImageFilter.GaussianBlur(34))
-    bg = ImageEnhance.Brightness(bg).enhance(0.42)
-
-    # Keep the entire original vertical poster visible and undistorted in the center.
-    fg_scale = min(HEIGHT / poster.height, WIDTH / poster.width)
-    fg = poster.resize((round(poster.width * fg_scale), round(poster.height * fg_scale)), Image.Resampling.LANCZOS)
-    x = (WIDTH - fg.width) // 2
-    y = (HEIGHT - fg.height) // 2
-    bg.paste(fg, (x, y))
+    # Stretch the poster directly to 16:9, filling the entire screen.
+    # This intentionally changes the original poster proportions.
+    full = poster.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    bg.save(destination, "JPEG", quality=91, optimize=True)
+    full.save(destination, "JPEG", quality=91, optimize=True)
 
 def discover(kind, label):
     output = []
@@ -101,4 +88,4 @@ except Exception as exc:
 with FEED_PATH.open("w", encoding="utf-8") as f:
     json.dump(items, f, ensure_ascii=False, indent=2)
 
-print(f"Updated feed with {len(items)} full-screen 16:9 poster images.")
+print(f"Updated feed with {len(items)} stretched full-screen poster images.")
