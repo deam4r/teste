@@ -1,23 +1,142 @@
 [
   {
     "location": "Cinema",
-    "title": "Dune: Part Two",
-    "author": "Paul Atreides alia-se a Chani e aos Fremen enquanto procura cumprir o seu destino. Entre guerras, profecias e disputas pelo controlo de Arrakis, terá de escolher entre o amor e o futuro de toda a galáxia.",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-1.jpg",
-    "source_img": "https://image.tmdb.org/t/p/w1280/o869RihWTdTyBcEZBjz0izvEsVf.jpg"
+    "title": "You Can See Everything",
+    "author": "Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey.",
+    "source_img": "https://images.metahub.space/background/medium/tt45368240/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-1.jpg"
   },
   {
     "location": "Cinema",
-    "title": "Oppenheimer",
-    "author": "Durante a Segunda Guerra Mundial, o físico J. Robert Oppenheimer lidera o projeto secreto que procura desenvolver a primeira bomba atómica. O sucesso científico traz consequências profundas e levanta dilemas morais que o perseguirão para sempre.",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-2.jpg",
-    "source_img": "https://image.tmdb.org/t/p/w1280/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg"
+    "title": "Clayface",
+    "author": "Rising Hollywood star Matt Hagen descends into a horrifying revenge-filled monster when scientific ambition strips him of his identity and humanity.",
+    "source_img": "https://images.metahub.space/background/medium/tt34890576/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-2.jpg"
+  },
+  {
+    "location": "Cinema",
+    "title": "The Odyssey",
+    "author": "After the Trojan War, Odysseus faces a dangerous voyage back to Ithaca, meeting creatures like the Cyclops Polyphemus, Sirens, and Calypso along the way.",
+    "source_img": "https://images.metahub.space/background/medium/tt33764258/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-3.jpg"
+  },
+  {
+    "location": "Cinema",
+    "title": "The Mosquito Bowl",
+    "author": "After Pearl Harbor, four star college footballers join the Marines. Before facing Okinawa's invasion, they participate in a historic game with legendary players - for many, their final match.",
+    "source_img": "https://images.metahub.space/background/medium/tt36413910/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-4.jpg"
+  },
+  {
+    "location": "Cinema",
+    "title": "The Dog Stars",
+    "author": "In a post-apocalyptic world, a virus wipes out humanity. Survivors face roaming scavengers called Reapers. Protagonist Hig, a pilot, survived the flu but lost his wife.",
+    "source_img": "https://images.metahub.space/background/medium/tt21285562/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-5.jpg"
+  },
+  {
+    "location": "Cinema",
+    "title": "Spider-Man: Brand New Day",
+    "author": "A forgotten Peter Parker lives alone as a full-time Spider-Man until mounting pressure triggers a dangerous change and a powerful new enemy emerges.",
+    "source_img": "https://images.metahub.space/background/medium/tt22084616/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-6.jpg"
+  },
+  {
+    "location": "Cinema",
+    "title": "The Bodyguard",
+    "author": "A skilled bodyguard is assigned to protect a reclusive movie star from a stalker and must pose as his girlfriend to keep the threat hidden. On his family ranch, the assignment blurs lines as proximity complicates the job.",
+    "source_img": "https://images.metahub.space/background/medium/tt6611324/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-7.jpg"
+  },
+  {
+    "location": "Cinema",
+    "title": "Whalefall",
+    "author": "Follows a scuba diver who, while looking for his father's remains, is swallowed by an 80-foot, 60-ton sperm whale and has just one hour to get out before his oxygen runs out.",
+    "source_img": "https://images.metahub.space/background/medium/tt28535715/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-8.jpg"
+  },
+  {
+    "location": "Cinema",
+    "title": "The Hunchback, Soul of Paris",
+    "author": "As cholera threatens to ravage the city of Paris in 1830, a hunchback hunted for medical experiments is caught between political turmoil and impossible love.",
+    "source_img": "https://images.metahub.space/background/medium/tt37267166/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-9.jpg"
+  },
+  {
+    "location": "Cinema",
+    "title": "Holiday Ever After: A Disney World Wish Come True",
+    "author": "A woman's perfect Disney World Christmas turns chaotic when she finds her awful blind date staying next door. As their families' paths keep crossing, holiday magic sparks unexpected feelings.",
+    "source_img": "https://images.metahub.space/background/medium/tt39126701/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-10.jpg"
   },
   {
     "location": "Séries",
-    "title": "Stranger Things",
-    "author": "Na pequena cidade de Hawkins, o desaparecimento de um rapaz revela experiências secretas e uma dimensão aterradora. Os seus amigos juntam-se a uma misteriosa rapariga com poderes especiais para enfrentar ameaças que podem mudar o mundo.",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-3.jpg",
-    "source_img": "https://image.tmdb.org/t/p/w1280/56v2KjBlU4XaOv9rVYEQypROD7P.jpg"
+    "title": "Pride and Prejudice",
+    "author": "Elizabeth Bennet and wealthy landowner Fitzwilliam Darcy navigate pride and prejudice as obstacles in their complex relationship before finding love and marriage.",
+    "source_img": "https://images.metahub.space/background/medium/tt36475261/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-11.jpg"
+  },
+  {
+    "location": "Séries",
+    "title": "The Body",
+    "author": "A group of misbehaving Catholic school girls experience prophetic visions after a dance-team initiation goes wrong, triggering mass hysteria throughout their town.",
+    "source_img": "https://images.metahub.space/background/medium/tt8014982/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-12.jpg"
+  },
+  {
+    "location": "Séries",
+    "title": "Blade Runner 2099",
+    "author": "Takes place fifty years after the events of \"Blade Runner 2049\".",
+    "source_img": "https://images.metahub.space/background/medium/tt18224594/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-13.jpg"
+  },
+  {
+    "location": "Séries",
+    "title": "Nocturne",
+    "author": "Ex-soldier Jonah Lynn leaves Philadelphia for a quiet life. When serial killer Jurek Walter threatens his new home and family, Jonah must protect them, even as he sends his FBI agent daughter Saga to track the killer's last victim.",
+    "source_img": "https://images.metahub.space/background/medium/tt26598805/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-14.jpg"
+  },
+  {
+    "location": "Séries",
+    "title": "Dig",
+    "author": "Follows four women at an archaeological dig in Greece, each facing different life challenges. When they discover a buried secret that could change history, they become entangled in a dangerous international conspiracy.",
+    "source_img": "https://images.metahub.space/background/medium/tt36843594/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-15.jpg"
+  },
+  {
+    "location": "Séries",
+    "title": "All the Love Our Hearts Carry",
+    "author": "Across three generations and three countries, six couples discover how love, and the wounds it leaves behind, pass from one generation to the next.",
+    "source_img": "https://live.metahub.space/background/medium/tt28756872/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-16.jpg"
+  },
+  {
+    "location": "Séries",
+    "title": "East of Eden",
+    "author": "In the farmlands of the Salinas Valley in California, successive generations of two families, the Trasks and the Hamiltons, are destined to reenact the fateful story of Cain and Abel.",
+    "source_img": "https://images.metahub.space/background/medium/tt21097264/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-17.jpg"
+  },
+  {
+    "location": "Séries",
+    "title": "VisionQuest",
+    "author": "Vision is faced with many challenges while trying to regain his memory and humanity.",
+    "source_img": "https://images.metahub.space/background/medium/tt23112594/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-18.jpg"
+  },
+  {
+    "location": "Séries",
+    "title": "The Good Daughter",
+    "author": "The Quinn sisters, Samantha and Charlotte, have spent the last twenty-eight years trying to piece together the lives that were fractured by a single night of violence.",
+    "source_img": "https://images.metahub.space/background/medium/tt31842126/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-19.jpg"
+  },
+  {
+    "location": "Séries",
+    "title": "The Altruists",
+    "author": "Follows the tumultuous romance between FTX co-founder Sam Bankman-Fried and his girlfriend Caroline Ellison. It depicts their ambitious attempts to revolutionize the financial system, leading to a $36 billion fraud.",
+    "source_img": "https://images.metahub.space/background/medium/tt36786185/img",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/wallpaper-v6-20.jpg"
   }
 ]
