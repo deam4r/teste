@@ -13,6 +13,9 @@ body_font = ImageFont.truetype(font_regular_path, 23)
 
 for i, item in enumerate(items, 1):
     response = requests.get(item["url_img"], timeout=45)
+    if response.status_code == 404 and item.get("title") == "Dune: Part Two":
+        item["url_img"] = "https://image.tmdb.org/t/p/w1280/o869RihWTdTyBcEZBjz0izvEsVf.jpg"
+        response = requests.get(item["url_img"], timeout=45)
     response.raise_for_status()
     im = Image.open(BytesIO(response.content)).convert("RGB")
     im = im.resize((1280, 720), Image.Resampling.LANCZOS)
