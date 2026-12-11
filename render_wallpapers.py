@@ -153,10 +153,21 @@ def discover(kind, label):
             if not title or not poster_url or item_id in seen:
                 continue
             seen.add(item_id)
+            # Catalog entries are summaries; fetch full metadata for synopsis,
+            # IMDb rating, and cinematic backdrop before rendering.
+            full_item = dict(item)
+            try:
+                detail_payload = get_json(f"{CINEMETA}/meta/{kind}/{item_id}.json")
+                detail = detail_payload.get("meta", {}) if isinstance(detail_payload, dict) else {}
+                if detail:
+                    full_item.update(detail)
+            except Exception as exc:
+                print(f"Full metadata unavailable for {title}: {exc}")
+
             filename = f"{kind}-{poster_id(poster_url, title)}.jpg"
             destination = OUTPUT_DIR / filename
             try:
-                make_wallpaper(item, destination)
+                make_wallpaper(full_item, destination)
             except Exception as exc:
                 print(f"Skipping {title}: {exc}")
                 continue
