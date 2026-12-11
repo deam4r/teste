@@ -8,8 +8,8 @@ with open("wallpapers.json", encoding="utf-8") as f:
 os.makedirs("generated", exist_ok=True)
 font_regular_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 font_bold_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-title_font = ImageFont.truetype(font_bold_path, 36)
-body_font = ImageFont.truetype(font_regular_path, 19)
+title_font = ImageFont.truetype(font_bold_path, 44)
+body_font = ImageFont.truetype(font_regular_path, 20)
 
 for i, item in enumerate(items, 1):
     response = requests.get(item.get("source_img", item["url_img"]), timeout=45)
@@ -22,16 +22,25 @@ for i, item in enumerate(items, 1):
     # Dark translucent gradient at the top for legibility.
     overlay = Image.new("RGBA", im.size, (0, 0, 0, 0))
     pix = overlay.load()
-    for y in range(0, 360):
-        alpha = int(195 * (1 - y / 360))
+    for y in range(0, 430):
+        alpha = int(205 * (1 - y / 430))
         for x in range(1280):
             pix[x, y] = (0, 0, 0, alpha)
     im = Image.alpha_composite(im.convert("RGBA"), overlay)
     draw = ImageDraw.Draw(im)
     title = item.get("title", "")
     synopsis = item.get("author", "")
-    draw.text((58, 42), title, font=title_font, fill="white", stroke_width=1, stroke_fill=(0,0,0,150))
-    # Wrap synopsis to a maximum of four lines.
+    # Cinematic title treatment inspired by the supplied reference.
+    title = title.upper()
+    title_color = (232, 218, 235)
+    title_width = draw.textlength(title, font=title_font) + max(0, len(title)-1) * 1.4
+    if title_width > 1120:
+        title_font = ImageFont.truetype(font_bold_path, max(30, int(44 * 1120 / title_width)))
+    x, y = 58, 44
+    for char in title:
+        draw.text((x, y), char, font=title_font, fill=title_color, stroke_width=1, stroke_fill=(0,0,0,160))
+        x += draw.textlength(char, font=title_font) + 1.4
+    # Wrap synopsis to a maximum of five lines.
     words = synopsis.split()
     lines, line = [], ""
     for word in words:
@@ -42,8 +51,8 @@ for i, item in enumerate(items, 1):
             if line: lines.append(line)
             line = word
     if line: lines.append(line)
-    for n, line in enumerate(lines[:4]):
-        draw.text((60, 94 + n*29), line, font=body_font, fill="white", stroke_width=1, stroke_fill=(0,0,0,160))
+    for n, line in enumerate(lines[:5]):
+        draw.text((60, 112 + n*31), line, font=body_font, fill=(205, 205, 210), stroke_width=1, stroke_fill=(0,0,0,170))
     out = f"generated/wallpaper-{i}.jpg"
     im.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
     item["url_img"] = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/master/{out}"
