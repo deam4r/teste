@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".78"/><stop offset=".48" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<image xlink:href="https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCmx7s8nHJ3y.jpg" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>
+<rect width="1280" height="360" fill="url(#shade)"/>
+<text x="64" y="105" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#000" opacity=".65" filter="url(#shadow)">Dune: Part Two</text>
+<text x="60" y="101" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#fff">Dune: Part Two</text>
+<text x="62" y="151" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000" opacity=".65" filter="url(#shadow)">Paul Atreides une-se aos Fremen numa jornada</text>
+<text x="60" y="147" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#fff">Paul Atreides une-se aos Fremen numa jornada</text>
+<text x="62" y="181" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000" opacity=".65" filter="url(#shadow)">de vingança e destino.</text>
+<text x="60" y="177" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#fff">de vingança e destino.</text>
+</svg>
