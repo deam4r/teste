@@ -117,10 +117,10 @@ for i, item in enumerate(items, 1):
     if lines:
         text_width = max(draw.textbbox((0, 0), row, font=body_font)[2] for row in lines)
         panel = (48, 100, min(660, 48 + text_width + 24), 100 + len(lines)*29 + 20)
-        # Very transparent grey panel so the wallpaper remains clearly visible.
-        draw.rounded_rectangle(panel, radius=9, fill=(62, 64, 70, 12))
+        # No synopsis panel: keep the wallpaper fully visible.
         for n, row in enumerate(lines):
-            draw.text((60, 112 + n*29), row, font=body_font, fill=(235, 235, 238))
+            draw.text((60, 112 + n*29), row, font=body_font, fill=(245, 245, 248),
+                      stroke_width=1, stroke_fill=(0, 0, 0, 150))
 
     out = f"generated/wallpaper-v6-{i}.jpg"
     im.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
