@@ -34,13 +34,13 @@ def get_image(url):
         return None
 
 def date_key(value):
-    match = re.search(r"(20\\d{2})(?:[-/](\\d{1,2}))?(?:[-/](\\d{1,2}))?", str(value or ""))
+    match = re.search(r"(20\d{2})(?:[-/](\d{1,2}))?(?:[-/](\d{1,2}))?", str(value or ""))
     if not match:
         return (0, 0, 0)
     return tuple(int(x or 0) for x in match.groups())
 
 def poster_id(url, fallback):
-    match = re.search(r"(tt\\d+)", url or "")
+    match = re.search(r"(tt\d+)", url or "")
     return match.group(1) if match else re.sub(r"[^a-zA-Z0-9]+", "-", fallback).strip("-").lower()
 
 def load_font(size, bold=False):
@@ -111,7 +111,7 @@ def make_wallpaper(item, destination):
         y += 70
 
     synopsis = item.get("description") or item.get("overview") or "Synopsis not available."
-    synopsis = re.sub(r"\\s+", " ", str(synopsis)).strip()
+    synopsis = re.sub(r"\s+", " ", str(synopsis)).strip()
     # Keep a generous synopsis while ensuring it fits the 16:9 layout.
     lines = wrap_text(draw, synopsis, body_font, text_width)
     line_height = 44
