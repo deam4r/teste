@@ -23,23 +23,26 @@ def date_key(value):
     return tuple(int(x or 0) for x in match.groups())
 
 def discover(kind, label):
-    payload = get_json(f"{CINEMETA}/catalog/{kind}/top.json")
-    metas = payload.get("metas", []) if isinstance(payload, dict) else []
-    ranked = sorted(
-        metas,
-        key=lambda x: date_key(x.get("releaseInfo") or x.get("year")),
-        reverse=True
-    )
-    # Prefer the last two years; widen to four years only if needed.
-    for year_floor in (date.today().year - 2, date.today().year - 4):
-        output = []
+    # Cinemeta's "New" catalog is the year catalog. The year is passed
+    # through the required genre extra property (Stremio catalog URL format).
+    output = []
+    seen = set()
+    for year in range(date.today().year, date.today().year - 5, -1):
+        payload = get_json(f"{CINEMETA}/catalog/{kind}/year/genre={year}.json")
+        metas = payload.get("metas", []) if isinstance(payload, dict) else []
+        ranked = sorted(
+            metas,
+            key=lambda x: date_key(x.get("released") or x.get("releaseInfo") or x.get("year")),
+            reverse=True
+        )
         for item in ranked:
-            released = date_key(item.get("releaseInfo") or item.get("year"))
             title = item.get("name") or item.get("title")
             synopsis = item.get("description") or ""
             backdrop = item.get("background")
-            if released[0] < year_floor or not title or not synopsis or not backdrop:
+            item_id = item.get("id")
+            if not title or not synopsis or not backdrop or item_id in seen:
                 continue
+            seen.add(item_id)
             output.append({
                 "location": label,
                 "title": title,
@@ -48,12 +51,12 @@ def discover(kind, label):
             })
             if len(output) == 10:
                 return output
-    raise RuntimeError(f"Cinemeta did not return 10 recent {label} titles with a backdrop and synopsis.")
+    raise RuntimeError(f"Cinemeta New catalog did not return 10 {label} titles with a backdrop and synopsis.")
 
 # Cinemeta is a public Stremio metadata catalogue and does not require an API key.
 # If the public catalogue is unavailable/incomplete, preserve the previous feed.
 try:
-    items = discover("movie", "Cinema") + discover("series", "Séries")
+    items = discover("movie", "Novos filmes") + discover("series", "Novas séries")
     print(f"Discovered {len(items)} recent titles from Cinemeta without an API key.")
 except Exception as exc:
     print(f"Catalogue refresh failed; retaining previous feed: {exc}")
