@@ -17,7 +17,6 @@ try:
         font_file.write(font_data.content)
 except Exception:
     display_font_path = font_bold_path
-title_font = ImageFont.truetype(display_font_path, 46)
 body_font = ImageFont.truetype(font_regular_path, 19)
 
 for i, item in enumerate(items, 1):
@@ -37,19 +36,20 @@ for i, item in enumerate(items, 1):
             pix[x, y] = (0, 0, 0, alpha)
     im = Image.alpha_composite(im.convert("RGBA"), overlay)
     draw = ImageDraw.Draw(im)
-    title = item.get("title", "")
-    synopsis = item.get("author", "")
-    # Cinematic title treatment inspired by the supplied reference.
-    title = title.upper()
+    title = item.get("title", "").upper()
     title_color = (225, 210, 230)
+    # Title reduced by 50% compared with the previous version.
+    title_font = ImageFont.truetype(display_font_path, 23)
     title_width = draw.textlength(title, font=title_font) + max(0, len(title)-1) * 3.0
     if title_width > 1120:
-        title_font = ImageFont.truetype(font_bold_path, max(30, int(46 * 1120 / title_width)))
+        title_font = ImageFont.truetype(display_font_path, max(15, int(23 * 1120 / title_width)))
     x, y = 58, 40
     for char in title:
         draw.text((x, y), char, font=title_font, fill=title_color, stroke_width=1, stroke_fill=(0,0,0,160))
         x += draw.textlength(char, font=title_font) + 3.0
-    # Wrap synopsis to a maximum of five lines.
+
+    # Wrap synopsis to the same maximum width as before (590 px).
+    synopsis = item.get("author", "")
     words = synopsis.split()
     lines, line = [], ""
     for word in words:
@@ -57,16 +57,26 @@ for i, item in enumerate(items, 1):
         if draw.textbbox((0,0), test, font=body_font)[2] <= 590:
             line = test
         else:
-            if line: lines.append(line)
+            if line:
+                lines.append(line)
             line = word
-    if line: lines.append(line)
-    for n, line in enumerate(lines[:4]):
-        draw.text((60, 112 + n*29), line, font=body_font, fill=(185, 185, 192), stroke_width=0, stroke_fill=(0,0,0,150))
-    out = f"generated/wallpaper-v5-{i}.jpg"
+    if line:
+        lines.append(line)
+    lines = lines[:4]
+
+    # Add a subtle translucent grey panel behind the synopsis.
+    if lines:
+        text_width = max(draw.textbbox((0,0), row, font=body_font)[2] for row in lines)
+        panel = (48, 100, min(660, 48 + text_width + 24), 100 + len(lines)*29 + 20)
+        draw.rounded_rectangle(panel, radius=9, fill=(62, 64, 70, 205))
+        for n, row in enumerate(lines):
+            draw.text((60, 112 + n*29), row, font=body_font, fill=(225, 225, 230))
+
+    out = f"generated/wallpaper-v6-{i}.jpg"
     im.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
     item["url_img"] = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/master/{out}"
 
 with open("wallpapers.json", "w", encoding="utf-8") as f:
     json.dump(items, f, ensure_ascii=False, indent=2)
 
-# Updated layout: compact title and longer, smaller synopsis.
+# Version 6: title at half size and a translucent grey synopsis panel.
