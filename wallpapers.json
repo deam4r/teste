@@ -8,6 +8,13 @@
   },
   {
     "location": "Novos filmes",
+    "title": "Dune: Part Three",
+    "author": "",
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt31378509.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt31378509.jpg"
+  },
+  {
+    "location": "Novos filmes",
     "title": "Bad Day",
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt37593192.jpg",
@@ -61,13 +68,6 @@
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt38077943.jpg",
     "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt38077943.jpg"
-  },
-  {
-    "location": "Novos filmes",
-    "title": "Way of the Warrior Kid",
-    "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt32213169.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt32213169.jpg"
   },
   {
     "location": "Novas séries",
