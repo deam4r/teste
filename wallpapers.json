@@ -15,6 +15,13 @@
   },
   {
     "location": "Novos filmes",
+    "title": "Avengers: Doomsday",
+    "author": "",
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt21357150.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt21357150.jpg"
+  },
+  {
+    "location": "Novos filmes",
     "title": "Bad Day",
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt37593192.jpg",
@@ -63,25 +70,11 @@
     "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt24818230.jpg"
   },
   {
-    "location": "Novos filmes",
-    "title": "Hexed",
-    "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt38077943.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt38077943.jpg"
-  },
-  {
     "location": "Novas séries",
     "title": "Pride and Prejudice",
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt36475261.jpg",
     "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt36475261.jpg"
-  },
-  {
-    "location": "Novas séries",
-    "title": "Fool Night",
-    "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt43613803.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt43613803.jpg"
   },
   {
     "location": "Novas séries",
@@ -138,5 +131,12 @@
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt26598805.jpg",
     "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt26598805.jpg"
+  },
+  {
+    "location": "Novas séries",
+    "title": "The One About Matthew Perry",
+    "author": "",
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt44941753.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt44941753.jpg"
   }
 ]
