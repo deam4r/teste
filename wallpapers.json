@@ -78,6 +78,13 @@
   },
   {
     "location": "Novas séries",
+    "title": "Fool Night",
+    "author": "",
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt43613803.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt43613803.jpg"
+  },
+  {
+    "location": "Novas séries",
     "title": "Dig",
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt36843594.jpg",
@@ -131,12 +138,5 @@
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt26598805.jpg",
     "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt26598805.jpg"
-  },
-  {
-    "location": "Novas séries",
-    "title": "The One About Matthew Perry",
-    "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt44941753.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt44941753.jpg"
   }
 ]
