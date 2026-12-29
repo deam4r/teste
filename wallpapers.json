@@ -1,6 +1,20 @@
 [
   {
     "location": "Novos filmes",
+    "title": "Werwulf",
+    "author": "",
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt35514120.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt35514120.jpg"
+  },
+  {
+    "location": "Novos filmes",
+    "title": "Jumanji: Open World",
+    "author": "",
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt26735127.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt26735127.jpg"
+  },
+  {
+    "location": "Novos filmes",
     "title": "The Further Mis-Adventures of Cliff Booth",
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt36408401.jpg",
@@ -56,18 +70,11 @@
     "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt32432428.jpg"
   },
   {
-    "location": "Novos filmes",
-    "title": "The Man with the Bag",
+    "location": "Novas séries",
+    "title": "Harry Potter",
     "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt16995302.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt16995302.jpg"
-  },
-  {
-    "location": "Novos filmes",
-    "title": "Holiday Ever After: A Disney World Wish Come True",
-    "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt39126701.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/movie-tt39126701.jpg"
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt13918446.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt13918446.jpg"
   },
   {
     "location": "Novas séries",
@@ -131,12 +138,5 @@
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt15715850.jpg",
     "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt15715850.jpg"
-  },
-  {
-    "location": "Novas séries",
-    "title": "Nocturne",
-    "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt26598805.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt26598805.jpg"
   }
 ]
