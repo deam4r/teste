@@ -78,6 +78,13 @@
   },
   {
     "location": "Novas séries",
+    "title": "Timberlake",
+    "author": "",
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt52101992.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt52101992.jpg"
+  },
+  {
+    "location": "Novas séries",
     "title": "Pride and Prejudice",
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt36475261.jpg",
@@ -106,6 +113,13 @@
   },
   {
     "location": "Novas séries",
+    "title": "Wsrod nocnej ciszy",
+    "author": "",
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt38961437.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt38961437.jpg"
+  },
+  {
+    "location": "Novas séries",
     "title": "12 12 12",
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt32375763.jpg",
@@ -124,19 +138,5 @@
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt8014982.jpg",
     "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt8014982.jpg"
-  },
-  {
-    "location": "Novas séries",
-    "title": "Taken: Natalee Holloway",
-    "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt43681696.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt43681696.jpg"
-  },
-  {
-    "location": "Novas séries",
-    "title": "The Greatest",
-    "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt15715850.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt15715850.jpg"
   }
 ]
