@@ -71,6 +71,13 @@
   },
   {
     "location": "Novas séries",
+    "title": "Frisco King",
+    "author": "",
+    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt37196475.jpg",
+    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt37196475.jpg"
+  },
+  {
+    "location": "Novas séries",
     "title": "Harry Potter",
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt13918446.jpg",
@@ -131,12 +138,5 @@
     "author": "",
     "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt31842126.jpg",
     "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt31842126.jpg"
-  },
-  {
-    "location": "Novas séries",
-    "title": "The Body",
-    "author": "",
-    "source_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt8014982.jpg",
-    "url_img": "https://raw.githubusercontent.com/deam4r/teste/master/generated/series-tt8014982.jpg"
   }
 ]
